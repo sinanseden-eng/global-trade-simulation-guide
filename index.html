@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Barter Bazaar - Master Manual & Dashboard</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Montserrat:wght@700;800;900&family=JetBrains+Mono:wght@600;800&display=swap" rel="stylesheet">
+
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #0b1329; color: #f1f5f9; }
+        h1, h2, h3, h4, .font-display { font-family: 'Montserrat', sans-serif; }
+        .font-mono-code { font-family: 'JetBrains Mono', monospace; }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #059669; }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #34d399, #38bdf8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .glass-card {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        @keyframes ticker {
+            0% { transform: translate3d(0, 0, 0); }
+            100% { transform: translate3d(-50%, 0, 0); }
+        }
+        .animate-ticker { display: flex; width: 200%; animation: ticker 25s linear infinite; }
+        .animate-ticker:hover { animation-play-state: paused; }
+
+        @keyframes emergencyFlash {
+            0%, 100% { background-color: rgba(225, 29, 72, 0.15); }
+            50% { background-color: rgba(225, 29, 72, 0.45); }
+        }
+        .emergency-mode { animation: emergencyFlash 1s infinite; }
+
+        [contenteditable="true"]:focus {
+            outline: 2px solid #059669;
+            background: rgba(5, 150, 105, 0.1);
+            border-radius: 4px;
+            padding: 0 4px;
+        }
+
+        @media print {
+            body { background: white !important; color: black !important; }
+            .no-print { display: none !important; }
+            .print-only { display: block !important; }
+            .page-break { page-break-after: always; }
+            .print-card {
+                border: 2px dashed #334155 !important;
+                border-radius: 12px !important;
+                padding: 16px !important;
+                margin-bottom: 16px !important;
+                page-break-inside: avoid !important;
+            }
+            .print-card * { color: black !important; }
+            .print-card .bg-slate-950 { background: #f8fafc !important; }
+            .print-card .border-slate-700 { border-color: #cbd5e1 !important; }
+        }
+        .print-only { display: none; }
+    </style>
+</head>
+<body class="antialiased selection:bg-emerald-500 selection:text-slate-900 min-h-screen flex flex-col">
+
+    <!-- Top Navigation Bar -->
+    <nav class="sticky top-0 z-50 bg-slate-900/90 backdrop-blur-md border-b border-slate-800 no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-emerald-600 rounded-xl flex items-center justify-center text-white shadow-lg shadow-emerald-900/50">
+                        <i class="fas fa-globe-americas text-xl"></i>
+                    </div>
+                    <div>
+                        <span class="font-display font-bold text-lg text-white tracking-tight block leading-none">The Barter Bazaar</span>
+                        <span class="text-xs text-emerald-400 font-medium">B2 ESL Global Trade Simulation</span>
+                    </div>
+                </div>
+                <div class="flex items-center gap-1 sm:gap-2">
+                    <button onclick="switchTab('manual')" id="tab-btn-manual" class="px-3 sm:px-4 py-2 rounded-lg font-bold text-xs sm:text-sm transition-all bg-emerald-600 text-white shadow-md">
+                        <i class="fas fa-book-open mr-1.5"></i> <span class="hidden md:inline">Teacher</span> Manual
+                    </button>
+                    <button onclick="switchTab('dashboard')" id="tab-btn-dashboard" class="px-3 sm:px-4 py-2 rounded-lg font-bold text-xs sm:text-sm transition-all text-slate-400 hover:text-white hover:bg-slate-800">
+                        <i class="fas fa-desktop mr-1.5 text-emerald-400"></i> Smartboard <span class="hidden md:inline">Dashboard</span>
+                    </button>
+                    <button onclick="switchTab('printables')" id="tab-btn-printables" class="px-3 sm:px-4 py-2 rounded-lg font-bold text-xs sm:text-sm transition-all text-slate-400 hover:text-white hover:bg-slate-800">
+                        <i class="fas fa-print mr-1.5 text-sky-400"></i> Printable <span class="hidden md:inline">Kit</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- VIEW 1: MANUAL & PEDAGOGY -->
+    <main id="view-manual" class="flex-grow">
+        
+        <header class="bg-slate-900 text-white py-16 relative overflow-hidden border-b border-slate-800">
+            <div class="absolute inset-0 z-0 opacity-20">
+                <img src="https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?q=80&w=2070&auto=format&fit=crop" alt="Finance Background" class="w-full h-full object-cover">
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/90 to-transparent z-10"></div>
+            <div class="max-w-5xl mx-auto px-4 relative z-20 text-center">
+                <div class="flex flex-wrap justify-center gap-2 mb-4">
+                    <span class="py-1 px-3 rounded-full bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 text-xs font-bold tracking-widest uppercase">Whole-Class ESL Simulation</span>
+                    <span class="py-1 px-3 rounded-full bg-sky-500/20 border border-sky-500/30 text-sky-300 text-xs font-bold tracking-widest uppercase"><i class="fas fa-microchip mr-1.5"></i>Zero External Media — Web Audio + Web Speech APIs</span>
+                </div>
+                <h1 class="text-4xl sm:text-6xl font-black mb-6 tracking-tight">The Global Trade <br><span class="gradient-text">Simulation Guide</span></h1>
+                <p class="text-lg sm:text-xl text-slate-300 leading-relaxed max-w-3xl mx-auto mb-8">
+                    Transform your ESL classroom into a high-stakes international trading floor. Students negotiate, barter, and adapt to breaking world news events using CEFR B2 vocabulary.
+                </p>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <button onclick="switchTab('dashboard')" class="px-6 py-3 rounded-xl font-bold bg-emerald-600 hover:bg-emerald-500 text-white shadow-lg shadow-emerald-900/40 transition-all transform hover:-translate-y-0.5">
+                        <i class="fas fa-play mr-2"></i> Launch Smartboard Controller
+                    </button>
+                    <button onclick="switchTab('printables')" class="px-6 py-3 rounded-xl font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-all">
+                        <i class="fas fa-download mr-2"></i> Print Game Cards
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 lg:grid-cols-12 gap-10">
+            
+            <aside class="hidden lg:block lg:col-span-3">
+                <div class="sticky top-24 space-y-2 glass-card p-4 rounded-2xl">
+                    <p class="text-xs font-bold uppercase tracking-widest text-slate-400 mb-3 px-2">Page Directory</p>
+                    <a href="#concept" class="block px-3 py-2 text-sm font-semibold text-slate-300 hover:bg-slate-800 hover:text-emerald-400 rounded-lg transition-colors"><i class="fas fa-lightbulb text-emerald-500 w-5"></i> 1. Core Concept</a>
+                    <a href="#setup" class="block px-3 py-2 text-sm font-semibold text-slate-300 hover:bg-slate-800 hover:text-emerald-400 rounded-lg transition-colors"><i class="fas fa-cubes text-amber-500 w-5"></i> 2. Room Blueprint</a>
+                    <a href="#vocab" class="block px-3 py-2 text-sm font-semibold text-slate-300 hover:bg-slate-800 hover:text-emerald-400 rounded-lg transition-colors"><i class="fas fa-comments text-sky-500 w-5"></i> 3. B2 Language Toolkit</a>
+                    <a href="#gameplay" class="block px-3 py-2 text-sm font-semibold text-slate-300 hover:bg-slate-800 hover:text-emerald-400 rounded-lg transition-colors"><i class="fas fa-shoe-prints text-indigo-500 w-5"></i> 4. Step-by-Step Flow</a>
+                    <a href="#pedagogy" class="block px-3 py-2 text-sm font-semibold text-slate-300 hover:bg-slate-800 hover:text-emerald-400 rounded-lg transition-colors"><i class="fas fa-brain text-purple-500 w-5"></i> 5. Why This Works</a>
+                </div>
+            </aside>
+
+            <div class="lg:col-span-9 space-y-12">
+                
+                <!-- Section 1: Core Concept -->
+                <section id="concept" class="glass-card p-8 rounded-3xl">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-12 h-12 bg-emerald-500/20 text-emerald-400 rounded-2xl flex items-center justify-center text-2xl border border-emerald-500/30">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white">1. The Core Concept</h2>
+                            <p class="text-sm text-slate-400">Interactive information-gap mechanics</p>
+                        </div>
+                    </div>
+                    
+                    <p class="text-slate-300 text-base leading-relaxed mb-6">
+                        The classroom is transformed into an international trading floor (e.g., Wall Street or the United Nations). Students are divided into 5 or 6 "Nations." Each nation starts with a random assortment of <strong class="text-white">Resource Cards</strong> (Food, Energy, Tech, Medicine, Materials) and a secret <strong class="text-white">National Goal</strong>.
+                    </p>
+
+                    <div class="bg-amber-500/10 border-l-4 border-amber-500 p-5 rounded-r-2xl mb-8">
+                        <h4 class="font-bold text-amber-400 text-sm mb-1 uppercase tracking-wider"><i class="fas fa-exclamation-triangle mr-2"></i>The Pedagogical Twist</h4>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            Because no country starts with the resources required to meet its national goal, students <strong>must</strong> walk around the room, engage other nations, and negotiate trades using B2 target vocabulary to survive.
+                        </p>
+                    </div>
+
+                    <h3 class="text-sm font-bold uppercase tracking-wider text-slate-400 mb-4">Sample Secret Goal Cards</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-800">
+                            <span class="text-xs font-bold text-emerald-400 uppercase tracking-widest block mb-1">Nation A: Med-Tech</span>
+                            <p class="text-xs text-slate-300">"Your nation is facing a health crisis. You need <strong>4 Medicine</strong> and <strong>2 Tech</strong> to survive."</p>
+                        </div>
+                        <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-800">
+                            <span class="text-xs font-bold text-sky-400 uppercase tracking-widest block mb-1">Nation B: Industrial</span>
+                            <p class="text-xs text-slate-300">"Your factories need power and parts. Collect <strong>4 Energy</strong> and <strong>3 Materials</strong>."</p>
+                        </div>
+                        <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-800">
+                            <span class="text-xs font-bold text-purple-400 uppercase tracking-widest block mb-1">Nation C: Agri-Valley</span>
+                            <p class="text-xs text-slate-300">"Your population is hungry and needs tech. Collect <strong>4 Food</strong> and <strong>2 Tech</strong>."</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 2: Setup & Room Layout (Interactive) -->
+                <section id="setup" class="glass-card p-8 rounded-3xl">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-12 h-12 bg-sky-500/20 text-sky-400 rounded-2xl flex items-center justify-center text-2xl border border-sky-500/30">
+                            <i class="fas fa-cubes"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white">2. Room Blueprint & Setup</h2>
+                            <p class="text-sm text-slate-400">Click any zone to inspect its role</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800 mb-8">
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-xs font-bold text-slate-400 uppercase tracking-widest"><i class="fas fa-map-marked-alt text-emerald-400 mr-2"></i>Classroom Layout Visualizer</span>
+                            <span class="text-xs text-emerald-400 bg-emerald-950/80 px-2.5 py-1 rounded-md border border-emerald-500/30">2 HQ Guards + 2-3 Ambassadors</span>
+                        </div>
+                        
+                        <!-- 2D Graphic Board (Clickable Zones) -->
+                        <div class="grid grid-cols-3 gap-4 bg-slate-900/90 p-6 rounded-xl border border-slate-800 text-center relative min-h-[220px] items-center">
+                            
+                            <div onclick="selectZone('smartboard', this)" class="zone-clickable col-span-3 bg-emerald-950/60 border border-emerald-500/40 p-3 rounded-xl text-center mb-2 cursor-pointer hover:ring-2 hover:ring-emerald-400/70 transition-all">
+                                <span class="font-mono-code text-xs text-emerald-300 uppercase tracking-widest block"><i class="fas fa-desktop mr-1.5"></i> FRONT SMARTBOARD / PROJECTOR SCREEN</span>
+                                <span class="text-[11px] text-slate-400">Displays 10-Min Timer, Market Ticker & World Event Sirens</span>
+                            </div>
+
+                            <div onclick="selectZone('hq', this)" class="zone-clickable p-3 bg-slate-800 border border-slate-700 rounded-xl cursor-pointer hover:ring-2 hover:ring-emerald-400/70 transition-all">
+                                <span class="font-bold text-xs text-emerald-400 block mb-1">NATION 1 HQ</span>
+                                <span class="text-[10px] text-slate-400 block">2 Guards at Desk</span>
+                            </div>
+                            <div onclick="selectZone('hq', this)" class="zone-clickable p-3 bg-slate-800 border border-slate-700 rounded-xl cursor-pointer hover:ring-2 hover:ring-emerald-400/70 transition-all">
+                                <span class="font-bold text-xs text-sky-400 block mb-1">NATION 2 HQ</span>
+                                <span class="text-[10px] text-slate-400 block">2 Guards at Desk</span>
+                            </div>
+                            <div onclick="selectZone('hq', this)" class="zone-clickable p-3 bg-slate-800 border border-slate-700 rounded-xl cursor-pointer hover:ring-2 hover:ring-emerald-400/70 transition-all">
+                                <span class="font-bold text-xs text-purple-400 block mb-1">NATION 3 HQ</span>
+                                <span class="text-[10px] text-slate-400 block">2 Guards at Desk</span>
+                            </div>
+
+                            <div onclick="selectZone('floor', this)" class="zone-clickable col-span-3 py-4 border-2 border-dashed border-emerald-500/30 rounded-xl bg-emerald-900/10 my-2 cursor-pointer hover:ring-2 hover:ring-emerald-400/70 transition-all">
+                                <span class="font-bold text-xs text-emerald-300 block mb-1"><i class="fas fa-people-arrows mr-2"></i>THE OPEN TRADING FLOOR</span>
+                                <span class="text-[11px] text-slate-300">Ambassadors walk freely between desks to negotiate trades using target phrases</span>
+                            </div>
+
+                            <div onclick="selectZone('hq', this)" class="zone-clickable p-3 bg-slate-800 border border-slate-700 rounded-xl cursor-pointer hover:ring-2 hover:ring-emerald-400/70 transition-all">
+                                <span class="font-bold text-xs text-amber-400 block mb-1">NATION 4 HQ</span>
+                                <span class="text-[10px] text-slate-400 block">2 Guards at Desk</span>
+                            </div>
+                            <div onclick="selectZone('hq', this)" class="zone-clickable p-3 bg-slate-800 border border-slate-700 rounded-xl cursor-pointer hover:ring-2 hover:ring-emerald-400/70 transition-all">
+                                <span class="font-bold text-xs text-rose-400 block mb-1">NATION 5 HQ</span>
+                                <span class="text-[10px] text-slate-400 block">2 Guards at Desk</span>
+                            </div>
+                            <div onclick="selectZone('hq', this)" class="zone-clickable p-3 bg-slate-800 border border-slate-700 rounded-xl cursor-pointer hover:ring-2 hover:ring-emerald-400/70 transition-all">
+                                <span class="font-bold text-xs text-teal-400 block mb-1">NATION 6 HQ</span>
+                                <span class="text-[10px] text-slate-400 block">2 Guards at Desk</span>
+                            </div>
+                        </div>
+
+                        <!-- Zone Inspector Panel -->
+                        <div class="mt-4 p-4 rounded-xl border border-slate-700 bg-slate-900/80">
+                            <p class="text-[11px] text-slate-500 mb-1"><i class="fas fa-hand-pointer mr-1"></i> Click any zone above to inspect its role.</p>
+                            <h5 id="zone-info-title" class="font-bold text-sm text-emerald-300 mb-1"><i class="fas fa-map-marked-alt mr-2"></i>Select a zone…</h5>
+                            <p id="zone-info-desc" class="text-xs text-slate-300 leading-relaxed">Each zone has a specific job: the Smartboard broadcasts market pressure, HQ Guards defend the card bank, and Ambassadors roam the Trading Floor negotiating in English.</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-slate-900/60 p-5 rounded-2xl border border-slate-800">
+                            <h4 class="font-bold text-white text-base mb-3 flex items-center"><i class="fas fa-envelope-open-text text-amber-400 mr-2"></i> The Nation Envelope</h4>
+                            <ul class="text-sm text-slate-300 space-y-2">
+                                <li class="flex items-start gap-2"><i class="fas fa-check text-emerald-400 mt-1 text-xs"></i> 1 Secret Goal Card</li>
+                                <li class="flex items-start gap-2"><i class="fas fa-check text-emerald-400 mt-1 text-xs"></i> 8-12 Starting Resource Cards</li>
+                                <li class="flex items-start gap-2"><i class="fas fa-check text-emerald-400 mt-1 text-xs"></i> 1 B2 Vocab Checklist & Phrasebook</li>
+                            </ul>
+                        </div>
+                        <div class="bg-slate-900/
